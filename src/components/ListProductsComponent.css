@@ -1,0 +1,15 @@
+.myProducts{
+    display: flex;
+    flex-wrap: wrap;
+    width: 300px;
+    height: 100%;
+    border: 2px solid black
+}
+
+h1{
+    font-size: 20px;
+}
+
+.price{
+    
+}

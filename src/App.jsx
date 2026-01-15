@@ -1,29 +1,42 @@
+import { useEffect, useState } from "react"
+import ListProductsComponent from "./components/ListProductsComponent";
+import './App.css';
+import { ToastContainer } from 'react-toastify';
+import SingleProductComponent from "./components/SingleProductComponent";
+
 
 function App() {
-  const [count, setCount] = useState(0)
+
+  const [isLoading, setIsLoading] = useState(false);
+  const [allProducts,setAllProducts] = useState([])
+ 
+  useEffect(() =>{
+
+  fetch('https://dummyjson.com/products')
+  .then(res => res.json())
+  .then((data) => {
+    setAllProducts(data.products)
+    
+    setIsLoading(true);
+  });
+  }, [])
+
 
   return (
     <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
+      <div className="products">
+      
+
+        {/* {isLoading ? allProducts.map((product) => {
+          return <ListProductsComponent key={product.id} product={product}/>
+        }) : <h2 className="loading">LOADING...</h2>} */}
+
+        <SingleProductComponent/>
+
+        <ToastContainer/>
+
+
       </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
     </>
   )
 }
